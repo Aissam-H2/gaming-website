@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products - HAVE YOUR OWN CONSOLE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="product.css">
+    <link rel="stylesheet" href="../store/store.css">
+</head>
+<body>
+    <script src="../store/store.js"></script>
+    <header>
+        <h1>HYOC</h1>
+        <nav class="nav-links">
+            <a href="../store/STORE3.html">Home</a>
+            <a href="product.html" class="active">Products</a>
+            <a href="../CART.html">Cart</a>
+            <a href="#footer">Contact Us</a>
+        </nav>
+        <div class="header-controls">
+            <div class="input__container">
+                <div class="shadow__input"></div>
+                <button class="input__button__shadow" onclick="searchProducts()">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" height="20px" width="20px">
+                        <path d="M4 9a5 5 0 1110 0A5 5 0 014 9zm5-7a7 7 0 104.2 12.6.999.999 0 00.093.107l3 3a1 1 0 001.414-1.414l-3-3a.999.999 0 00-.107-.093A7 7 0 009 2z" fill-rule="evenodd" fill="#17202A"></path>
+                    </svg>
+                </button>
+                <input type="text" name="text" class="input__search" id="searchInput" placeholder="Search products..." onkeyup="searchProducts()">
+            </div>
+
+            <div class="toggle-switch">
+                <label class="switch-label">
+                    <input type="checkbox" class="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            
+            <a href="../CART.html" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount">0</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h2>All Gaming Consoles</h2>
+            <p>Browse our complete collection of next-generation gaming consoles</p>
+        </section>
+
+        <!-- Filters and Sorting Section -->
+        <div class="filters-section">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label for="categoryFilter">Category:</label>
+                    <select id="categoryFilter" class="filter-select" onchange="filterProducts()">
+                        <option value="all">All Categories</option>
+                        <option value="playstation">PlayStation</option>
+                        <option value="xbox">Xbox</option>
+                        <option value="nintendo">Nintendo</option>
+                        <option value="vr">VR Headsets</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="priceFilter">Price Range:</label>
+                    <select id="priceFilter" class="filter-select" onchange="filterProducts()">
+                        <option value="all">All Prices</option>
+                        <option value="0-300">Under $300</option>
+                        <option value="300-400">$300 - $400</option>
+                        <option value="400-500">$400 - $500</option>
+                        <option value="500+">$500+</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="sortFilter">Sort By:</label>
+                    <select id="sortFilter" class="filter-select" onchange="sortProducts()">
+                        <option value="default">Default</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name-asc">Name: A-Z</option>
+                        <option value="name-desc">Name: Z-A</option>
+                        <option value="popular">Most Popular</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <button class="filter-btn" onclick="resetFilters()">
+                        <i class="fas fa-redo"></i> Reset Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Count -->
+        <div class="product-count">
+            <p id="productCount">Showing <span>9</span> products</p>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-container" id="productsGrid">
+            <!-- Products will be loaded dynamically -->
+        </div>
+
+        <!-- No Results Message -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <div class="no-results-content">
+                <i class="fas fa-search"></i>
+                <h3>No products found</h3>
+                <p>Try adjusting your search or filter criteria</p>
+            </div>
+        </div>
+
+        <!-- Comparison Section -->
+        <div class="comparison-section">
+            <h3>Compare Consoles</h3>
+            <div class="comparison-grid" id="comparisonGrid">
+                <!-- Comparison cards will be added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Comparison Modal -->
+    <div id="comparisonModal" class="modal-overlay" onclick="closeComparisonModal(event)">
+        <div class="modal-content comparison-modal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeComparisonModal()">&times;</button>
+            <div class="modal-body">
+                <h2>Compare Products</h2>
+                <div class="comparison-table" id="comparisonTable">
+                    <!-- Comparison table will be generated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">HYOC</div>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Have Your Own Console. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="product.js"></script>
+</body>
+</html>

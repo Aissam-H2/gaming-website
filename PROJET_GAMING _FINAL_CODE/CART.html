@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - HAVE YOUR OWN CONSOLE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./store/store.css">
+</head>
+<body>
+    <header>
+        <h1>HYOC</h1>
+        <nav class="nav-links">
+            <a href="./store/STORE3.html">Home</a>
+            <a href="./product/product.html">Products</a>
+            <a href="CART.html" class="active">Cart</a>
+            <a href="#contact">Contact Us</a>
+        </nav>
+        <div class="header-controls">
+            <div class="toggle-switch">
+                <label class="switch-label">
+                    <input type="checkbox" class="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            
+            <a href="CART.html" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount">0</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h2>Your Shopping Cart</h2>
+            <p>Review your items and proceed to checkout</p>
+        </section>
+
+        <div class="cart-container" id="cartContainer">
+            <!-- Cart items will be loaded here by JavaScript -->
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">HYOC</div>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Have Your Own Console. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="./store/store.js"></script>
+    <script>
+        // Cart specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCart();
+            
+            // Theme toggle for cart page
+            const themeToggle = document.getElementById('theme-toggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('change', function() {
+                    if (this.checked) {
+                        document.body.classList.add('light-mode');
+                        localStorage.setItem('theme', 'light');
+                    } else {
+                        document.body.classList.remove('light-mode');
+                        localStorage.setItem('theme', 'dark');
+                    }
+                });
+                
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'light') {
+                    themeToggle.checked = true;
+                    document.body.classList.add('light-mode');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

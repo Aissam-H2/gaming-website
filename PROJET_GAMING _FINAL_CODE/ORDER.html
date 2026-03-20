@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order - HAVE YOUR OWN CONSOLE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./store/store.css">
+</head>
+<body>
+    <header>
+        <h1>HYOC</h1>
+        <nav class="nav-links">
+            <a href="./store/STORE3.html">Home</a>
+            <a href="./product/product.html">Products</a>
+            <a href="./CART.html">Cart</a>
+            <a href="./contact">Contact Us</a>
+        </nav>
+        <div class="header-controls">
+            <div class="toggle-switch">
+                <label class="switch-label">
+                    <input type="checkbox" class="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            
+            <a href="CART.html" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount">0</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h2>Complete Your Order</h2>
+            <p>Enter your information to complete the purchase</p>
+        </section>
+
+        <div class="form-container" id="orderFormContainer">
+            <form id="orderForm">
+                <label>Full Name:</label>
+                <input type="text" id="name" required>
+
+                <label>Email:</label>
+                <input type="email" id="email" required>
+
+                <label>Address:</label>
+                <textarea id="address" required></textarea>
+
+                <label>Phone:</label>
+                <input type="tel" id="phone" required>
+
+                <button type="submit" class="btn">Confirm Order ✅</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">HYOC</div>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Have Your Own Console. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="./store/store.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            
+            // Theme toggle for order page
+            const themeToggle = document.getElementById('theme-toggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('change', function() {
+                    if (this.checked) {
+                        document.body.classList.add('light-mode');
+                        localStorage.setItem('theme', 'light');
+                    } else {
+                        document.body.classList.remove('light-mode');
+                        localStorage.setItem('theme', 'dark');
+                    }
+                });
+                
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'light') {
+                    themeToggle.checked = true;
+                    document.body.classList.add('light-mode');
+                }
+            }
+
+            // Order form handling
+            document.getElementById("orderForm").addEventListener("submit", function(e) {
+                e.preventDefault();
+
+                const cart = getCart();
+                if (cart.length === 0) {
+                    alert("Your cart is empty!");
+                    window.location.href = "./product/product.html";
+                    return;
+                }
+
+                const buyer = {
+                    name: document.getElementById("name").value,
+                    email: document.getElementById("email").value,
+                    address: document.getElementById("address").value,
+                    phone: document.getElementById("phone").value,
+                    cart: cart
+                };
+
+                localStorage.setItem("order_info", JSON.stringify(buyer));
+
+                document.getElementById("orderFormContainer").innerHTML = `
+                    <div class="success">
+                        🎉 Thank you ${buyer.name}!<br><br>
+                        Your order has been successfully placed.<br>
+                        We will send you an email at <b>${buyer.email}</b>.<br><br>
+                        <a href='./store/STORE3.html'>← Return to store</a>
+                    </div>
+                `;
+
+                localStorage.removeItem("cart_console");
+                updateCartCount();
+            });
+        });
+    </script>
+    
+</body>
+</html>

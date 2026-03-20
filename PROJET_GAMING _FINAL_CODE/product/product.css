@@ -1,0 +1,374 @@
+
+        /* Additional styles for product page */
+        .filters-section {
+            background: linear-gradient(135deg, rgba(42, 42, 42, 0.8), rgba(10, 10, 10, 0.9));
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            border: 1px solid var(--gray);
+        }
+
+        body.light-mode .filters-section {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(240, 240, 240, 0.9));
+            border: 1px solid var(--border-light);
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            align-items: end;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+            font-weight: 600;
+        }
+
+        body.light-mode .filter-group label {
+            color: var(--text-light);
+        }
+
+        .filter-select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--gray);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        body.light-mode .filter-select {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--text-light);
+            border: 1px solid var(--border-light);
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(0, 162, 255, 0.5);
+        }
+
+        .filter-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--gray);
+            border-radius: 10px;
+            color: var(--light);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        body.light-mode .filter-btn {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--text-light);
+            border: 1px solid var(--border-light);
+        }
+
+        .filter-btn:hover {
+            background: var(--accent);
+            color: var(--dark);
+        }
+
+        .product-count {
+            margin: 1.5rem 0;
+            text-align: center;
+            color: var(--light);
+            font-size: 1.1rem;
+        }
+
+        body.light-mode .product-count {
+            color: var(--text-light);
+        }
+
+        .product-count span {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .product-rating i {
+            color: #ffd700;
+        }
+
+        .rating-value {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .product-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin: 0.5rem 0;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        body.light-mode .tag {
+            background: rgba(0, 0, 0, 0.1);
+            color: var(--text-light);
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            gap: 0.5rem;
+        }
+
+        .product-actions .btn {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .compare-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--gray);
+            border-radius: 10px;
+            color: var(--light);
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.light-mode .compare-btn {
+            background: rgba(0, 0, 0, 0.1);
+            color: var(--text-light);
+            border: 1px solid var(--border-light);
+        }
+
+        .compare-btn:hover {
+            background: var(--secondary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--light);
+        }
+
+        body.light-mode .no-results {
+            color: var(--text-light);
+        }
+
+        .no-results-content i {
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .no-results-content h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .comparison-section {
+            margin-top: 4rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(42, 42, 42, 0.8), rgba(10, 10, 10, 0.9));
+            border-radius: 20px;
+            border: 1px solid var(--gray);
+        }
+
+        body.light-mode .comparison-section {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(240, 240, 240, 0.9));
+            border: 1px solid var(--border-light);
+        }
+
+        .comparison-section h3 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        .comparison-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .comparison-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1rem;
+            text-align: center;
+            width: 150px;
+            position: relative;
+            border: 1px solid var(--gray);
+        }
+
+        body.light-mode .comparison-card {
+            background: rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-light);
+        }
+
+        .comparison-card img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .comparison-card h4 {
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+            color: var(--light);
+        }
+
+        body.light-mode .comparison-card h4 {
+            color: var(--text-light);
+        }
+
+        .comparison-card .price {
+            font-size: 1rem;
+            color: var(--accent);
+            margin: 0.5rem 0;
+        }
+
+        .comparison-card .remove-btn {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4757;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-comparison {
+            text-align: center;
+            padding: 2rem;
+            color: #aaa;
+        }
+
+        .empty-comparison i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+
+        .compare-action {
+            display: flex;
+            align-items: center;
+        }
+
+        .compare-now-btn {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+        }
+
+        .comparison-modal {
+            max-width: 800px;
+        }
+
+        .comparison-table {
+            overflow-x: auto;
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            border: 1px solid var(--gray);
+            text-align: center;
+        }
+
+        .comparison-table th {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        body.light-mode .comparison-table th {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .products-container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .comparison-card {
+                width: 120px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .compare-btn {
+                width: 100%;
+                margin-top: 0.5rem;
+            }
+        }

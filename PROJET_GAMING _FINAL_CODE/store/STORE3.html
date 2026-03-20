@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console Store | HAVE YOUR OWN CONSOLE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="store.css">
+</head>
+<body>
+    <header>
+        <h1>HYOC</h1>
+        <nav class="nav-links">
+            <a href="STORE3.HTML">Home</a>
+            <a href="../product/product.html">Products</a>
+            <a href="../CART.html">Cart</a>
+            <a href="#contact">Contact Us</a>
+        </nav>
+        <div class="header-controls">
+            <div class="input__container">
+                <div class="shadow__input"></div>
+                <button class="input__button__shadow">
+                    <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" height="20px" width="20px">
+                        <path d="M4 9a5 5 0 1110 0A5 5 0 014 9zm5-7a7 7 0 104.2 12.6.999.999 0 00.093.107l3 3a1 1 0 001.414-1.414l-3-3a.999.999 0 00-.107-.093A7 7 0 009 2z" fill-rule="evenodd" fill="#17202A"></path>
+                    </svg>
+                </button>
+                <input type="text" name="text" class="input__search" placeholder="What do you want to search?">
+            </div>
+
+            <div class="toggle-switch">
+                <label class="switch-label">
+                    <input type="checkbox" class="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            
+            <a href="../CART.html" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount">0</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h2>Next Generation Gaming</h2>
+            <p>Experience the ultimate gaming with our premium console collection. Power, performance, and perfection in one place.</p>
+        </section>
+
+        <div class="carousel-container">
+            <div class="carousel">
+                <div class="card">
+                    <strong>PLAY STATION 4</strong>
+                    <div class="product-container">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1507457379470-08b800bebc67?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1509" alt="PlayStation 4 Console">
+                        </div>
+                        <div class="product-details">
+                            <h3>PlayStation 4 Pro 1TB</h3>
+                            <p>Experience games in 4K quality with the powerful PlayStation 4 Pro. With enhanced graphics, faster frame rates, and immersive gaming experiences, the PS4 Pro delivers the ultimate gaming performance.</p>
+                            <div class="price">$399.99</div>
+                            <button class="btn" onclick="addToCart(1, 'PlayStation 4 Pro 1TB', 399.99, 'https://images.unsplash.com/photo-1507457379470-08b800bebc67?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1509')">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <h4>Enhanced Performance</h4>
+                            <p>Faster load times and smoother gameplay</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-tv"></i>
+                            <h4>4K Gaming</h4>
+                            <p>Stunning visuals in ultra HD resolution</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-gamepad"></i>
+                            <h4>Exclusive Titles</h4>
+                            <p>Access to PlayStation exclusive games</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <h4>Online Multiplayer</h4>
+                            <p>Connect and play with friends worldwide</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <strong>XBOX SERIES X</strong>
+                    <div class="product-container">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1693456281728-8f7b29d85303?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1632" alt="Xbox Series X Console">
+                        </div>
+                        <div class="product-details">
+                            <h3>Xbox Series X 1TB</h3>
+                            <p>The most powerful Xbox ever with next-gen speed and performance. Play thousands of games from four generations of Xbox with backward compatibility.</p>
+                            <div class="price">$499.99</div>
+                            <button class="btn" onclick="addToCart(2, 'Xbox Series X 1TB', 499.99, 'https://images.unsplash.com/photo-1693456281728-8f7b29d85303?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1632')">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-bolt"></i>
+                            <h4>Next-Gen Speed</h4>
+                            <p>Fastest loading times and quick resume</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-desktop"></i>
+                            <h4>True 4K Gaming</h4>
+                            <p>Native 4K at 60fps, up to 120fps support</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fab fa-xbox"></i>
+                            <h4>Game Pass</h4>
+                            <p>Access to hundreds of games</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-cloud"></i>
+                            <h4>Smart Delivery</h4>
+                            <p>Get the best version of games automatically</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <strong>NINTENDO SWITCH</strong>
+                    <div class="product-container">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Nintendo Switch Console">
+                        </div>
+                        <div class="product-details">
+                            <h3>Nintendo Switch OLED</h3>
+                            <p>Play your favorite games at home or on the go with the Nintendo Switch. Featuring a vibrant OLED screen, enhanced audio, and a wide adjustable stand for tabletop mode.</p>
+                            <div class="price">$349.99</div>
+                            <button class="btn" onclick="addToCart(3, 'Nintendo Switch OLED', 349.99, 'https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80')">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h4>Hybrid Gaming</h4>
+                            <p>Play at home or on the go</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-tablet-alt"></i>
+                            <h4>OLED Screen</h4>
+                            <p>Vibrant colors and crisp contrast</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <h4>Local Multiplayer</h4>
+                            <p>Play with friends anywhere</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-gamepad"></i>
+                            <h4>Exclusive Games</h4>
+                            <p>Mario, Zelda, Pokémon and more</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <strong>PLAY STATION 5</strong>
+                    <div class="product-container">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1635048424329-a9bfb146d7aa?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1631" alt="PlayStation 5 Console">
+                        </div>
+                        <div class="product-details">
+                            <h3>PlayStation 5 Standard Edition</h3>
+                            <p>Experience lightning-fast loading with an ultra-high speed SSD, deeper immersion with support for haptic feedback, adaptive triggers, and 3D Audio.</p>
+                            <div class="price">$499.99</div>
+                            <button class="btn" onclick="addToCart(4, 'PlayStation 5 Standard Edition', 499.99, 'https://images.unsplash.com/photo-1635048424329-a9bfb146d7aa?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1631')">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-bolt"></i>
+                            <h4>Lightning Speed</h4>
+                            <p>Ultra-high speed SSD</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-gamepad"></i>
+                            <h4>DualSense Controller</h4>
+                            <p>Haptic feedback and adaptive triggers</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-vr-cardboard"></i>
+                            <h4>3D Audio</h4>
+                            <p>Immersive 3D audio technology</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-tv"></i>
+                            <h4>4K/120fps</h4>
+                            <p>Up to 120fps with 4K output</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="carousel-nav">
+            <button class="carousel-btn prev-btn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="carousel-indicators">
+                <div class="indicator active" data-index="0"></div>
+                <div class="indicator" data-index="1"></div>
+                <div class="indicator" data-index="2"></div>
+                <div class="indicator" data-index="3"></div>
+            </div>
+            <button class="carousel-btn next-btn">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <section class="product-grid">
+            <h2>Browse All Consoles</h2>
+            <div class="products-container">
+                <div class="product-card" onclick="showProductDetails('ps5')">
+                    <div class="product-card-image">
+                        <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?ixlib=rb-4.0.3&auto=format&fit=crop&w=1352&q=80" alt="PlayStation 5">
+                    </div>
+                    <div class="product-card-content">
+                        <h3>PlayStation 5</h3>
+                        <div class="price">$499.99</div>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="showProductDetails('ps4pro')">
+                    <div class="product-card-image">
+                        <img src="https://images.unsplash.com/photo-1507457379470-08b800bebc67?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1509" alt="PlayStation 4">
+                    </div>
+                    <div class="product-card-content">
+                        <h3>PlayStation 4 Pro</h3>
+                        <div class="price">$399.99</div>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="showProductDetails('psvr2')">
+                    <div class="product-card-image">
+                        <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=878" alt="PlayStation VR">
+                    </div>
+                    <div class="product-card-content">
+                        <h3>PlayStation VR 2</h3>
+                        <div class="price">$549.99</div>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="showProductDetails('xboxsx')">
+                    <div class="product-card-image">
+                        <img src="https://images.unsplash.com/photo-1693456281728-8f7b29d85303?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1632" alt="Xbox Series X">
+                    </div>
+                    <div class="product-card-content">
+                        <h3>Xbox Series X</h3>
+                        <div class="price">$499.99</div>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="showProductDetails('xboxss')">
+                    <div class="product-card-image">
+                        <img src="https://images.pexels.com/photos/12718988/pexels-photo-12718988.jpeg" alt="Xbox Series S">
+                    </div>
+                    <div class="product-card-content">
+                        <h3>Xbox Series S</h3>
+                        <div class="price">$299.99</div>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="showProductDetails('ps5pro')">
+                    <div class="product-card-image">
+                        <img src="https://images.unsplash.com/photo-1731405816630-ee493e354b5d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1332" alt="PlayStation 5 PRO">
+                    </div>
+                    <div class="product-card-content">
+                        <h3>PlayStation 5 PRO</h3>
+                        <div class="price">$349.99</div>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="showProductDetails('switcholed')">
+                    <div class="product-card-image">
+                        <img src="https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Nintendo Switch">
+                    </div>
+                    <div class="product-card-content">
+                        <h3>Nintendo Switch OLED</h3>
+                        <div class="price">$349.99</div>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="showProductDetails('switchlite')">
+                    <div class="product-card-image">
+                        <img src="https://images.unsplash.com/photo-1680007966627-d49ae18dbbae?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1470" alt="Nintendo Switch Lite">
+                    </div>
+                    <div class="product-card-content">
+                        <h3>Nintendo Switch Lite</h3>
+                        <div class="price">$199.99</div>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="showProductDetails('switch2')">
+                    <div class="product-card-image">
+                        <img src="https://images.unsplash.com/photo-1749264292585-858660898055?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1470" alt="Nintendo Switch 2">
+                    </div>
+                    <div class="product-card-content">
+                        <h3>Nintendo Switch 2</h3>
+                        <div class="price">$199.99</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+     <div id="modal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">HYOC</div>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Have Your Own Console. All rights reserved.
+        </div>
+    </footer>
+    <!-- <script src="product.js"></script> -->
+    <script src="store.js"></script>
+    
+
+</body>
+</html>
